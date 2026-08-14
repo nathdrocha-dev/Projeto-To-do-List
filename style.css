@@ -4,3 +4,46 @@
     background-color: black;
     text-align: center;
 }
+.text {
+    font-size: 20px;
+}
+.button {
+    background-color: white;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+.border1 {
+    border-radius: 10px;
+}
+.fonte {
+    font-family: 'Courier New', Courier, monospace;
+}
+table {
+    width: 100%;
+}
+
+th:first-child,
+td:first-child {
+    width: 120px;
+}
+
+th:last-child,
+td:last-child {
+    width: 100px;
+}
+
+td:nth-child(2) {
+    width: auto;
+}
+.form-tarefa {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.form-check-input {
+    width: 1.2em;
+    height: 1.2em;
+    cursor: pointer;
+}
+.table tbody tr {
+    height: 55px;
+}
