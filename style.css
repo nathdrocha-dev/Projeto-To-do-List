@@ -1,22 +1,17 @@
-.title {
-    font-size: 30px;
-    color: white;
-    background-color: black;
-    text-align: center;
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0f172a !important;
 }
-.text {
-    font-size: 20px;
+.titulo {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
 }
-.button {
-    background-color: white;
-    border-top-right-radius: 10px;
-    border-bottom-right-radius: 10px;
-}
-.border1 {
-    border-radius: 10px;
-}
-.fonte {
-    font-family: 'Courier New', Courier, monospace;
+
+.subtitulo {
+    color: #adb5bd;
+    font-size: 1rem;
 }
 table {
     width: 100%;
@@ -46,4 +41,25 @@ td:nth-child(2) {
 }
 .table tbody tr {
     height: 55px;
+}
+.tarefa-concluida {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+.icone-vazio {
+    font-size: 3rem;
+    color: #6c757d;
+}
+
+.titulo-vazio {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #343a40;
+}
+
+.texto-vazio {
+    color: #6c757d;
+}
+.navbar-brand i {
+    font-size: 1.3rem;
 }
