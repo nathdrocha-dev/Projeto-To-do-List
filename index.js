@@ -8,17 +8,17 @@ document.getElementById("btn-adicionar").addEventListener("click", function(){
             concluida: false
         })
         input.value = ""
-        Adicionartarefas()
+        adicionarTarefas()
     }
     console.log(data)
 })
-function Adicionartarefas() {
+function adicionarTarefas() {
     let lista = ""
     if(data.length > 0){
-        data.forEach((item) =>{lista += `
-        <tr>
-            <td class="text-center"><input class="form-check-input" type="checkbox"></td>
-            <td>${item.tarefa}</td>
+        data.forEach((item, index) =>{lista += `
+        <tr data-index = "${index}" >
+            <td class="text-center"><input class="form-check-input" type="checkbox" ${item.concluida ? "checked" : ""}></td>
+            <td class="${item.concluida ? 'tarefa-concluida' : ''}">${item.tarefa}</td>
             <td class="text-center"><button class="btn btn-danger" title="Excluir tarefa"><i class="bi bi-trash"></i></button></td>
         </tr>
         `
@@ -41,4 +41,19 @@ function Adicionartarefas() {
         `
     }
     document.getElementById("lista-tarefas").innerHTML = lista
+    document.querySelectorAll(".form-check-input").forEach((checkbox) => {
+    checkbox.addEventListener("change", function(){
+        const index = this.closest("tr").dataset.index
+        data[index].concluida = this.checked
+        adicionarTarefas()
+        })
+    })
+    document.querySelectorAll(".btn-danger").forEach((botao) => {
+    botao.addEventListener("click", function() {
+        const linha = this.closest("tr")
+        const index = linha.dataset.index
+        data.splice(index, 1)
+        adicionarTarefas()
+    })
+})
 }
