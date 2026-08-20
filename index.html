@@ -32,7 +32,7 @@
     <div class="container-fluid mt-5 text-center">
         <div class="row form-tarefa">
             <div class="input-group mb-3">
-                <input type="text" id="input-tarefa" class="form-control" placeholder="Digite uma tarefa..."><button type="button" id="btn-adicionar" class="btn btn-primary"><i class="bi bi-plus-lg"></i>Adicionar</button>
+                <input type="text" id="input-tarefa" class="form-control" placeholder="Digite uma tarefa..." maxlength="100"><button type="button" id="btn-adicionar" class="btn btn-primary"><i class="bi bi-plus-lg"></i>Adicionar</button>
             </div>
         </div>
     </div>
@@ -51,19 +51,7 @@
                                 </tr>
                             </thead>
                             <tbody id="lista-tarefas">
-                                <tr id="estado-vazio">
-                                    <td colspan="3" class="text-center py-5">
-                                        <i class="bi bi-journal-x icone-vazio"></i>
-
-                                        <p class="titulo-vazio mt-3 mb-1">
-                                            Nenhuma tarefa encontrada
-                                        </p>
-
-                                        <p class="texto-vazio mb-0">
-                                            Adicione uma tarefa para começar.
-                                        </p>
-                                    </td>
-                                </tr>
+                                
                             </tbody>
                             </table>
                         </div>

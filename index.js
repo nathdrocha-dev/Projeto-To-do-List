@@ -1,4 +1,9 @@
 let data = []
+const tarefasSalvas = localStorage.getItem("tarefas")
+if(tarefasSalvas){
+    data = JSON.parse(tarefasSalvas)
+}
+adicionarTarefas()
 document.getElementById("btn-adicionar").addEventListener("click", function(){
     const input = document.getElementById("input-tarefa");
     const tarefa = input.value
@@ -7,11 +12,26 @@ document.getElementById("btn-adicionar").addEventListener("click", function(){
             tarefa: tarefa,
             concluida: false
         })
+        localStorage.setItem("tarefas", JSON.stringify(data))
         input.value = ""
         adicionarTarefas()
     }
-    console.log(data)
 })
+document.getElementById("input-tarefa").addEventListener("keydown", function(event){
+    if(event.key === "Enter"){
+        const input = document.getElementById("input-tarefa");
+        const tarefa = input.value
+        if(tarefa.trim()){
+            data.push({
+                tarefa: tarefa,
+                concluida: false
+            })
+            localStorage.setItem("tarefas", JSON.stringify(data))
+            input.value = ""
+            adicionarTarefas()
+        }
+    }
+});
 function adicionarTarefas() {
     let lista = ""
     if(data.length > 0){
@@ -45,6 +65,7 @@ function adicionarTarefas() {
     checkbox.addEventListener("change", function(){
         const index = this.closest("tr").dataset.index
         data[index].concluida = this.checked
+        localStorage.setItem("tarefas", JSON.stringify(data))
         adicionarTarefas()
         })
     })
@@ -53,6 +74,7 @@ function adicionarTarefas() {
         const linha = this.closest("tr")
         const index = linha.dataset.index
         data.splice(index, 1)
+        localStorage.setItem("tarefas", JSON.stringify(data))
         adicionarTarefas()
     })
 })
